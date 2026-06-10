@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import './App.css';
 
 function App() {
+    const [nome, setNome] = useState('');
     const [selecao, setSelecao] = useState('');
     const [enviado, setEnviado] = useState(false);
 
     const enviarPalpite = (event) => {
         event.preventDefault();
 
-        if (!selecao) {
+        if (!nome.trim() || !selecao) {
             setEnviado(false);
             return;
         }
@@ -24,6 +25,19 @@ function App() {
                     <p>Escolha uma selecao favorita e envie seu palpite.</p>
 
                     <form onSubmit={enviarPalpite}>
+                        <label htmlFor="nome">Seu nome</label>
+                        <input
+                            id="nome"
+                            type="text"
+                            value={nome}
+                            onChange={(event) => {
+                                setNome(event.target.value);
+                                setEnviado(false);
+                            }}
+                            placeholder="Digite seu nome"
+                            required
+                        />
+
                         <label htmlFor="selecao">Selecao</label>
                         <select
                             id="selecao"
@@ -40,6 +54,12 @@ function App() {
                             <option value="Alemanha">Alemanha</option>
                             <option value="Espanha">Espanha</option>
                             <option value="Inglaterra">Inglaterra</option>
+                            <option value="Portugal">Portugal</option>
+                            <option value="Italia">Italia</option>
+                            <option value="Holanda">Holanda</option>
+                            <option value="Uruguai">Uruguai</option>
+                            <option value="Croacia">Croacia</option>
+                            <option value="Belgica">Belgica</option>
                         </select>
 
                         <button type="submit">Enviar</button>
@@ -47,7 +67,7 @@ function App() {
 
                     {enviado && (
                         <p className="mensagem">
-                            Palpite enviado! Voce escolheu {selecao} como possivel campea da Copa.
+                            Palpite enviado, {nome.trim()}! Voce escolheu {selecao} como possivel campea da Copa.
                         </p>
                     )}
                 </section>

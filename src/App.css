@@ -49,6 +49,7 @@ label {
     font-weight: 700;
 }
 
+input,
 select,
 button {
     border-radius: 6px;
@@ -56,6 +57,7 @@ button {
     min-height: 44px;
 }
 
+input,
 select {
     background: #ffffff;
     border: 1px solid #b8c4d4;
